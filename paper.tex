@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Face covers from fractional packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.16}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-fractional-covers}{\texttt{github.com/Javilop/erdos-719-fractional-covers}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\ifodd#1\relax\newpage\else\par\medskip\fi\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Face covers from fractional packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill December 2026\par
+\medskip
+\heading{Abstract}
+For a family of four-sets we bound the minimum cost of a triple
+cover by $487/198$ times the fractional optimum and refine this to less than $2.453$ by a finite certificate. We draw thresholds
+by linear interpolation between vectors indexed by a random
+three-colouring and a bit at each vertex. For sizes five to seven
+we mix two marking rules, using binary sequences and tournaments.
+Alternating
+thresholds give $k/2+O(\sqrt k)$ for larger sizes. We obtain a
+sufficient condition for the Erdős--Sauer decomposition bound
+and a stability statement uniform over the ranks.
+
+\sect{1}{The covering inequality}
+Let $\F$ be any finite family of distinct $k$-sets, called rows.
+The faces of a row $U$ are the $(k-1)$-sets in $U$. A cover is a set
+of faces such that each row contains at least one of them.
+
+Assign each face $f$ a nonnegative real cost $w_f$. Let $\tau_w$
+be the minimum cost of a cover. A fractional packing assigns
+nonnegative weights $y_U$ to the rows, with
+$\sum_{U\supset f}y_U\le w_f$ at every face. Write $\nu_w^*$
+for the maximum total weight of such a packing.
+
+\heading{Theorem 1}
+Let $I$ have distribution $\operatorname{Bin}(k-1,1/2)$ and let
+$b_k=\mathbb E\max(I+1,k-I)$. For $k\ge4$ and all costs we have
+\[
+  \tau_w(\F)\le c_k\,\nu_w^*(\F),\qquad
+  c_k=\begin{cases}
+     487/198 & k=4,\\
+     65/22 & k=5,\\
+     42/11 & k=6,\\
+     689/155 & k=7,\\
+     b_k & k\ge8 .
+  \end{cases}
+\]
+We have $b_k\le(k+1+\sqrt{k-1})/2$ and $b_k<k-2$ for $k\ge7$.
+The gap below $k-1$ gives a linear saving in Section~13.
+
+\newsec{2}{Unweighted consequences}
+When all costs are one we omit the subscript $w$. Write $\nu$ for
+the maximum number of rows with no face in common between any
+two of them. Aharoni and Zerbib~\cite[Conjecture~1.10]{az} proposed
+$\tau\le\lceil(k+1)/2\rceil\nu$ for $k\ge3$.
+Theorem~1 gives the relaxation with a fractional packing and an
+integral cover for $k=4,5,6$. Its constants in these three cases
+are respectively $487/198$, $65/22$ and $42/11$.
+
+\newsec{3}{The two fractional problems}
+A fractional cover assigns nonnegative numbers $x_f$ to faces
+with $\sum_{f\subset U}x_f\ge1$ at every row $U$. Throughout, sums
+over $f$ run over faces. Write $\tau_w^*$ for the minimum of
+$\sum_f w_f x_f$. Finite linear programming duality gives
+$\tau_w^*=\nu_w^*$.
+
+For unit costs the supremum of $\tau/\tau^*$ over nonempty
+families is $j^*(k,k-1)$ in Basit et al.~\cite{basit}.
+Their Theorem~1.10 gives $j^*(k,k-1)\le k-1$. Their $8/3$ bound
+in Theorem~1.6 concerns $\tau^*/\nu$ at $k=4$.
+See Parker~\cite{parker} on other face sizes and
+Wang~\cite{wang} for $\tau^*/\nu\le(k+1)/2$.
+
+Davis and contributors~\cite{davis} give $20/7$ for $j^*(4,3)$,
+$k-2$ for $k\ge5$ and fixed-rank stability. Section~9 uses their
+binary marks with new thresholds. We improve their constants
+for every $k\ge4$. Guruswami and Sandeep~\cite[Theorem~1]{gs}
+give $k/2+2\sqrt{k\ln k}$. Combining parity as in~\cite[Section~3]{gs}
+with complementary thresholds gives $k/2+O(\sqrt k)$ here.
+
+\newsec{4}{A common rounding principle}
+\heading{Proof of Theorem 1}
+We work with \emph{any} fractional cover $x$. We will give each
+face $f$ a nonnegative random threshold $\theta_f$ so that
+\[
+  \sum_{f\subset U}\theta_f\le 1
+     \quad(U\in\F),\qquad
+  \Pr(\theta_f\le t)\le c_k t
+     \quad(t\ge0).
+\]
+The row bounds hold simultaneously almost surely. The
+probability bound concerns one face at a time. Correlations
+between thresholds on different faces are essential here.
+
+Buy a face $f$ if $x_f>0$ and $x_f\ge\theta_f$. If a row escaped,
+each of its positive weights would be strictly below its threshold.
+At least one weight is positive, so
+\[
+       1\le\sum_{f\subset U}x_f
+       <\sum_{f\subset U}\theta_f\le1,
+\]
+a contradiction. The expected cost is at most $c_k\sum_f w_fx_f$.
+Taking $x$ optimal gives $\tau_w\le c_k\tau_w^*=c_k\nu_w^*$.
+
+For $k=4$ we interpolate between finitely many vectors. For
+$k=5,6,7$ we bound the number of marked faces per row and
+combine two marking rules. For $k\ge8$ we use parity directly.
+
+\newsec{5}{Eight types of triples}
+For $k=4$ give each vertex an independent uniform colour in
+$\mathbb Z/3$ and an independent fair bit. Each triple receives
+one of eight types.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item $d,m$ have just one colour, with all bits equal for $d$ and
+mixed bits for $m$.
+\item $p,q$ have colours $i,i,i+1$ in some order. The two
+vertices of colour $i$ have different bits for $p$ and equal
+bits for $q$.
+\item $u,v$ have colours $i,i,i-1$. The pair of colour $i$ has
+equal bits for $u$ and different bits for $v$.
+\item $e,o$ have all three colours, with even and odd bit sum,
+respectively.
+\end{itemize}
+In this order the probabilities are $(1,3,6,6,6,6,4,4)/36$.
+Choose a pair of vectors $(X,Y)$ independently of the vertex
+labels. Each line below has probability given by its first entry
+divided by $33$.
+\begin{center}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}crrrrrrrrcrrrrrrrr@{}}
+\toprule
+&\multicolumn{8}{c}{$X$} && \multicolumn{8}{c}{$Y$}\\
+\cmidrule(lr){2-9}\cmidrule(lr){11-18}
+$33\,\Pr$ & $d$&$m$&$p$&$q$&$u$&$v$&$e$&$o$
+&& $d$&$m$&$p$&$q$&$u$&$v$&$e$&$o$\\
+\midrule
+$5$ & 0&0&8&8&4&4&6&6 && 3&3&7&7&5&5&6&6\\
+$12$ & 0&0&8&8&4&4&6&6 && 6&1&9&5&3&0&8&7\\
+$1$ & 6&6&6&6&6&6&6&6 && 6&5&7&5&5&5&7&5\\
+$2$ & 6&0&10&4&2&2&9&3 && 6&5&9&1&3&3&10&2\\
+$4$ & 6&0&9&6&2&1&8&6 && 6&1&10&3&1&2&10&2\\
+$5$ & 6&1&9&5&3&1&8&6 && 6&0&10&4&2&2&9&3\\
+$2$ & 3&1&8&7&1&0&8&8 && 6&0&9&6&3&1&7&7\\
+$2$ & 6&1&9&5&3&0&8&7 && 6&0&10&4&2&2&9&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newsec{6}{A bound valid for every colouring}
+Each endpoint vector gives total at most $24$ on the four triples
+of any four vertices. Indeed, writing the entries as
+$(d,m,p,q,u,v,e,o)$, direct substitution gives
+\[
+\begin{aligned}
+ 4\max(d,m)&\le24, & d+3\max(q,u)&\le24,\\
+ m+2p+q&\le24, & m+2v+u&\le24,\\
+ 2\max(p,q)+2\max(u,v)&\le24,\\
+ q+u+2\max(e,o)&\le24, & p+v+e+o&\le24 .
+\end{aligned}
+\]
+The first bound handles one colour. The next three handle
+multiplicities $3+1$, first with equal bits on the three vertices,
+then with mixed bits. The fifth handles $2+2$. For $2+1+1$,
+use the last two bounds according as the repeated colour has
+equal or different bits. In the latter case the two triples of
+three colours have opposite parity.
+
+\newpage\sect{7}{Interpolating the thresholds}
+Take $z$ uniform in $[0,1]$
+independently of all previous choices and form the vector
+\[
+             \theta=\frac{(1-z)X+zY}{24}.
+\]
+Use the \emph{same} pair and $z$ everywhere. Write $\theta_f$ for
+the coordinate of $\theta$ indexed by the type of $f$. Each
+endpoint has total at most $24$ on the four faces of any row
+by Section~6. Convexity now gives the row bound in Section~4.
+
+\sect{8}{The cost of interpolation}
+For any fixed triple $f$, put $P(t)=\Pr(\theta_f\le t)$. We claim
+\[
+        P(t)\le \frac{487}{198}\,t \qquad (t\ge0).
+\]
+Between consecutive multiples of $1/24$ the distribution
+function is affine. All thresholds are at most $10/24$.
+At the grid points let $b_i=17820\,P(i/24)$, using the
+right-hand value at any jump. The exact values are
+\begin{center}
+\setlength{\tabcolsep}{3.8pt}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+$i$ &0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$b_i$ &0&1813&3641&5379&7157&9055&10950&12750&14610&16410&17820\\
+$7305i-4b_i$ &0&53&46&399&592&305&30&135&0&105&1770\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first line average over the types and pairs of Section~5.
+For two entries $l<h$ of the same type at the endpoints, use
+$\min(1,\max(0,(i-l)/(h-l)))$. For equal entries $l$, use
+$\mathbf 1_{\{l\le i\}}$. The factor $17820=36\cdot33\cdot15$
+clears the denominators after weighting. Each nonzero $h-l$
+divides $15$ times the product of the two integer multiplicities
+for that type and that line of the table.
+
+The second line gives $P(i/24)\le(487/198)(i/24)$.
+These comparisons suffice since every jump is upward.
+At $i=8$ equality holds. This verifies both requirements of
+Section~4 for $k=4$.
+
+\newpage\sect{9}{Two marking rules for each of five, six and seven}
+Use a single randomly chosen rule throughout the family. For
+each rule the cap $t$ bounds the number of marked faces of any row
+and $p$ is the probability of a mark on a given face. Rule $A$
+has cap $k-2$ and rule $B$ has cap $k-3$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$&$p_A$&$p_B$&$\lambda=\Pr(B)$&$c_k$\\
+\midrule
+5 & $3/7$ & $1/4$ & $6/55$ & $65/22$\\
+6 & $3/7$ & $1/4$ & $4/11$ & $42/11$\\
+7 & $15/31$ & $10/31$ & $129/175$ & $689/155$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Binary marks}
+For $k=5,7$ give each vertex an infinite sequence of independent
+fair bits, independently across vertices. For each face use the
+first nonconstant column, which exists almost surely. Under
+$A$ mark it if the column has two ones, also allowing four ones
+when $k=7$. These are the binary rules of~\cite{davis}.
+For $k=7$ under $B$ require exactly three ones.
+
+In the first column splitting a row, if one part is a singleton,
+only the face omitting that vertex can be marked. Otherwise
+all faces are decided in this column. The two counts of ones
+are consecutive, so only omissions from one part can count.
+For $A$ this gives at most $k-2$ marks. For $B$ at $k=7$ only
+a $3+4$ split can contribute in this latter case, giving four
+marks. The decisive column of a face is uniform on the
+$2^{k-1}-2$ nonconstant strings, giving the probabilities shown.
+These are examples of avoiding hypergraph augmentations~\cite{pyz}.
+
+\heading{Tournament marks}
+For $k=5$ under $B$ use the diamond rule for tournaments
+\cite{gsem,diam}. Give each pair independent fair signs
+$s_{ij}=-s_{ji}$, one random choice per unordered pair. Mark
+$abcd$ if the three products
+\[
+ s_{ab}s_{cd},\qquad -s_{ac}s_{bd},\qquad s_{ad}s_{bc}
+\]
+are equal. Adjacent transpositions permute and negate the three
+products, so the order is immaterial. The probability is $1/4$.
+Three marks on five points would share a pair $ab$. For any two
+of the other three points $x,y$, the mark on $abxy$ implies
+$s_{ax}s_{bx}=-s_{ay}s_{by}$ by the last two products.
+Three pairwise opposite signs are impossible.
+
+\heading{Lifting to six}
+Fix a total order. For $k=6$, apply the respective rule for
+$k=5$ to the last four vertices of each face. Omitting any
+vertex except the first of a row uses a face of its last five
+vertices. The remaining omission adds at most one mark.
+Thus each cap increases by one and both probabilities are preserved.
+
+\newpage\sect{9.1}{Mixing at a common threshold}
+With one independent uniform $Z$ on $[0,1]$ set
+\[
+  \theta_{\rm unmarked}=Z/k,\qquad
+  \theta_{\rm marked}=\frac{1-(k-t)Z/k}{t}.
+\]
+The second is at least the first. With $t$ marks the sum is one,
+so the row bound holds for every permitted set of marks.
+For a fixed rule the distribution function up to $1/t$ follows
+the polygonal line through
+\[
+      (0,0),\qquad (1/k,1-p),\qquad (1/t,1).
+\]
+Above $1/t$ it equals one. Hence for the mixture the largest
+ratio of the distribution function to its argument is attained
+at $1/k$, $1/(k-2)$ or $1/(k-3)$. The respective ratios are
+\[
+ k(1-p_A+\lambda(p_A-p_B)),\qquad
+ k-2-\lambda k p_B/3,\qquad k-3.
+\]
+Substitution from the table gives $c_k,c_k,k-3$, proving the
+required estimate.
+
+\sect{10}{Alternating thresholds}
+For any $k$ give each vertex an independent fair bit. Take a single
+independent uniform variable $Z$ on $[0,1]$. For a face with $i$
+ones, use the threshold
+\[
+  \theta_i=\frac{1}{\max(i+1,k-i)}
+  \begin{cases}
+     Z &\text{if $i$ is even},\\
+     1-Z &\text{if $i$ is odd}.
+  \end{cases}
+\]
+A row with $t$ ones has total threshold
+$(k-t)\theta_t+t\theta_{t-1}$, omitting a term when its coefficient
+vanishes. Each coefficient is at most the corresponding
+denominator, so the sum is at most one by the opposite parities.
+
+
+Conditionally on $i$, a face of fractional weight $x_f$ is bought
+with probability at most $\max(i+1,k-i)x_f$. Averaging gives
+the bound $b_k x_f$ for any fractional cover. Moreover
+\[
+ b_k=\frac{k+1}{2}+\mathbb E\left|I-\frac{k-1}{2}\right|
+ \le\frac{k+1+\sqrt{k-1}}2
+\]
+by Cauchy--Schwarz. This upper bound is below $k-2$ for $k\ge8$,
+and direct summation gives $b_7=79/16<5$. This completes
+Theorem~1.\hfill$\square$
+
+\newpage\sect{11}{Deterministic construction}
+For an explicitly listed family and nonnegative rational costs,
+one can construct a cover meeting Theorem~1 in deterministic
+polynomial time. The fractional cover program has at most
+$k|\F|$ variables and admits an exact polynomial-time solution
+by rational linear programming~\cite[Theorem~13.4]{lp}.
+
+\heading{Vertex labels}
+For Sections~5--8 and~10 fix the vertex labels successively.
+At each step choose a label minimizing the conditional expected
+cost. This never raises the expectation, since the current
+value is an average of the available values.
+
+For a triple, enumerate at most $6^3$ completions of its labels.
+For each completion average over the eight lines in Section~5
+and integrate the interpolation parameter as in Section~8.
+For Section~10 sum over the binomial distribution of the number
+of ones on the unlabelled vertices of the face. The conditional
+purchase probability given a final count $i$ and $x_f>0$ is
+$\min(1,x_f\max(i+1,k-i))$. A zero weight costs nothing.
+
+\heading{Binary columns}
+For a binary rule of Section~9, use only the last four vertices
+of each face if $k=6$. Maintain blocks of vertices whose bits have agreed
+so far, starting with one block. A face is undecided if
+all its vertices still lie in one block. For such a face use the
+mark probability of Section~9. The expected cost is affine in
+this probability, as it is an average of the two costs obtained
+by integrating the uniform variable in the marked and unmarked
+cases.
+
+Choose a block containing an undecided face. Condition its next
+column on splitting the block. The all-equal branch would leave
+every face in the block undecided with unchanged expected cost.
+Removing that branch therefore preserves the expectation.
+Fix the bits one at a time by conditional expectation under this
+conditioning. To evaluate a face, enumerate at most $2^6$ choices
+on its unassigned vertices. Count completions on the rest of the
+block by powers of two, excluding the at most two compatible
+constant columns. For a face still constant use its future cost.
+Each chosen column splits a block, so at most $n-1$ splits
+suffice on $n>0$ vertices.
+
+\heading{Tournaments and mixtures}
+For tournament marks fix one sign per pair successively. On the
+four vertices used by each face there are at most $2^6$ possible
+completions. Run both rules from Section~9 separately and retain
+the cheaper cover. Its cost is at most the initial mixed expectation.
+
+\heading{One variable}
+In the four-set case also choose a line of the table minimizing
+the remaining expected cost. In every case the thresholds are
+now affine functions of a single uniform variable. Split $[0,1]$
+at the finitely many crossings of nonconstant thresholds with the
+respective face weights. The cost is constant inside each resulting
+interval. A cheapest midpoint does at least as well as the expectation.
+All counts, rational breakpoints and conditional sums have polynomial
+bit length.
+
+\newpage\sect{12}{The decomposition problem}
+Let $H$ be a simple $r$-uniform hypergraph on $n$ vertices with
+$r\ge3$. A simplex is a copy of $\K$. Let $T_r(n)$ be the largest
+size of a simplex-free such hypergraph. The minimum number of
+parts in a partition of the edges into single edges and simplices is
+\[
+   \phi(H)=|H|-r\nu,
+\]
+where the rows are the vertex sets of the simplices and $k=r+1$.
+Indeed each packed simplex saves $r$ parts. Erdős and Sauer
+ask for the bound $\phi(H)\le T_r(n)$~\cite{er,bloom}.
+
+Removing a cover leaves a simplex-free hypergraph. Thus
+$|H|-T_r(n)\le\tau\le c_{r+1}\nu^*$. In particular the desired bound
+holds whenever $r\nu\ge c_{r+1}\nu^*$.
+
+\sect{13}{A uniform bound for simplex families}
+\heading{Corollary 2}
+Put $N=\db{n}{r}$ and $c=c_{r+1}$. As $n\to\infty$,
+uniformly for $3\le r\le n$ and all $H$ as above,
+\[
+ \tau\le c\nu+o(N),\qquad
+ \phi(H)\le T_r(n)-(r-c)\nu+o(N).
+\]
+In particular, on any sequence violating the exact
+Erdős--Sauer bound, one must have
+\[
+  \tau=o(N),\qquad r\nu=o(N),\qquad |H|=T_r(n)+o(N).
+\]
+Deleting $o(N)$ edges then leaves a simplex-free subgraph of
+size $T_r(n)-o(N)$.
+
+\heading{Proof}
+As in~\cite{davis}, for fixed $r$ the packing theorem of Rödl, Schacht,
+Siggers and Tokushige~\cite[Theorem~1.1]{rsst} applied to the
+simplex gives $\nu^*-\nu=o(n^r)=o(N)$. Here the rows include
+every simplex of $H$, as required to use that theorem. Theorem~1
+now gives $\tau\le c\nu+o(N)$ at this rank.
+
+For growing ranks take the complement of an extremal
+simplex-free hypergraph on the vertex set of $H$. Intersecting
+this complement with $H$ gives a cover. By Gao, Kuang,
+Pikhurko and Wang~\cite{gkpw} we have
+\[
+   \tau\le N-T_r(n)\le \frac4{r+2}\,N.
+\]
+Indeed, the normalized minimum size of a cover of all
+$(r+1)$-sets is nondecreasing in $n$ by restriction to a random
+subset, and the displayed estimate holds in the limit. For
+$n=r$ the cover is empty. This proves uniformity by treating
+the finitely many ranks below each cutoff separately. The
+bound on $\phi$ follows by Section~12.
+
+If $\phi(H)>T_r(n)$, then $r\nu<|H|-T_r(n)\le\tau$ and
+$(r-c)\nu<o(N)$. Since $r-c\ge107/198$, we have $\nu=o(N)$.
+For bounded $r$ the first assertion gives $\tau=o(N)$, and
+for growing $r$ the complement bound does so directly. The
+remaining statements follow by removing a minimum cover.
+\hfill$\square$
+
+
+
+\newpage\sect{14}{Verification}
+The article, source and finite checks are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the repository root.
+The checks reproduce the tables, enumerate all 1,024 tournaments
+on five vertices and exercise the rounding algorithm on 32 inputs.
+See \texttt{checks/rounding.py} for the implementation of Section~11.
+The proofs through Section~13 are independent of these programs. Appendix~A gives a numerical refinement and its full finite certificate.
+
+\heading{Authorship}
+Javi Lopez directed the research with extensive assistance
+from OpenAI Codex (GPT-6) in discovery, mathematics, programming, checks,
+drafting and revision.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{basit} A. Basit, D. McGinnis, H. Simmons, M. Sinnwell and S. Zerbib.
+\href{https://arxiv.org/abs/2110.10095}{Improved bounds on a generalization of Tuza's conjecture}.
+arXiv:2110.10095.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://itsdavis.com/solved-conjectures/docs/erdos-sauer-research/}{Erdős--Sauer conjecture}. Solved conjectures,
+\href{https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/129cc053ea1fee2e2c9db2f75b855c92f4bc2283/docs/erdos-sauer-research.md}{snapshot 129cc05} accessed December 2026.
+\bibitem{diam} W. Belkouche, A. Boussaïri, S. Lakhlifi and M. Zaidi.
+\href{https://arxiv.org/abs/1802.07621}{An exact extremal result for tournaments and 4-uniform hypergraphs}.
+arXiv:1802.07621.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{gkpw} J. Gao, P. Kuang, O. Pikhurko and Y. Wang.
+\href{https://arxiv.org/abs/2608.23967}{An improved bound on the minimum size of Turán $(r+1,r)$-systems}.
+arXiv:2608.23967.
+\bibitem{gs} V. Guruswami and S. Sandeep.
+\href{https://arxiv.org/abs/2008.07344}{Approximate hypergraph vertex cover and generalized Tuza's conjecture}.
+arXiv:2008.07344.
+\bibitem{gsem} K. Gunderson and J. Semeraro.
+\href{https://arxiv.org/abs/1509.03268}{Tournaments, 4-uniform hypergraphs, and an exact extremal result}.
+arXiv:1509.03268.
+\bibitem{lp} A. Schrijver.
+\emph{Theory of Linear and Integer Programming}.
+Wiley, 1986, Theorem~13.4.
+\bibitem{parker} A. Parker.
+\href{https://arxiv.org/abs/2406.06501}{New bounds on a generalization of Tuza's conjecture}.
+arXiv:2406.06501.
+\bibitem{pyz} O. Pikhurko, J. Yang and X. Zhu.
+\href{https://arxiv.org/abs/2610.11757v2}{Turán densities of hypergraph augmentations}.
+arXiv:2610.11757v2.
+\bibitem{rsst} V. Rödl, M. Schacht, M. H. Siggers and N. Tokushige.
+\href{https://www.math.uni-hamburg.de/home/schacht/2007/frac_packings.pdf}{Integer and fractional packings of hypergraphs}.
+Journal of Combinatorial Theory, Series B \textbf{97} (2007), 245--268.
+\bibitem{wang} S. Wang.
+\href{https://arxiv.org/abs/2609.35836}{A tight fractional version of generalized Tuza's conjecture}.
+arXiv:2609.35836.
+\end{thebibliography}
+\endgroup
+
+\newpage\sect{A}{A smaller coefficient for four-sets}
+
+\heading{Proposition 3}
+For $k=4$ and arbitrary nonnegative costs one may replace $487/198$
+in Theorem~1 by
+\[
+  C=\frac{309069183739}{126000000000}<2.453.
+\]
+We give the finite data and verification. The shorter construction
+in Sections~5--8 suffices for all earlier conclusions.
+
+\heading{Labels}
+The last digit of each name in Table~A.1 gives the number $q$ of labels.
+List the nondecreasing triples from $\{0,\ldots,q-1\}$ in lexicographic
+order, repetitions allowed. Each digit in the string gives the type
+of the corresponding triple, starting at type zero. With the last
+string $000,001,002$ have types $0,1,2$.
+
+\begin{center}\small
+\textbf{Table A.1}\qquad Types by triple\\[3pt]
+\begin{tabular}{@{}ll@{}}
+C6 & \texttt{01234556786489737826101234567848937201235674830125640150}\\
+P6 & \texttt{01111111212122111112101111112212111101111121110111210110}\\
+S6 & \texttt{01224413355456646623202244456646623201221334540224540110}\\
+X3 & \texttt{0122310120}\\
+\end{tabular}\end{center}
+\heading{Thresholds}
+Choose one line $(Q,w,a,b)$ from Table~A.2 with probability
+$w/10^{10}$. Use its string $Q$ and label vertices independently
+and uniformly. Choose one independent $Z$ uniformly in $[0,1]$.
+For a face of type $i$ use the threshold $((1-Z)a_i+Zb_i)/120$.
+Use the same line and $Z$ for all faces. For each nondecreasing
+four-tuple of labels, the sum over its four deletions of $a_i$, and
+likewise of $b_i$, is at most 120. Keep multiplicity for identical
+deletions. Interpolation gives the row inequality in Section~4.
+
+\heading{Exact cost check}
+For each line let $p_i$ be the fraction of all $q^3$ ordered triples
+of type $i$ after sorting. Put $l_i=\min(a_i,b_i)$ and $h_i=\max(a_i,b_i)$.
+At $j/120$ the probability of buying a face of weight $j/120$ is
+\[
+ P_j=\sum_{\rm lines}\frac{w}{10^{10}}\sum_i p_i
+ \begin{cases}
+  1&j\ge h_i,\\
+  0&j\le l_i\text{ and }j<h_i,\\
+  (j-l_i)/(h_i-l_i)&l_i<j<h_i .
+ \end{cases}
+\]
+The weights sum to $10^{10}$, $P_0=0$ and
+$\max_{1\le j\le120}120P_j/j=C$, attained at $j=42$.
+Between successive grid points the probability is affine, with
+only upward jumps at grid points. Thus it is bounded by $Ct$ on
+the whole interval, and trivially beyond one. These finite checks
+are reproduced with rational arithmetic by
+\texttt{checks/segments.py}.\hfill$\square$
+
+\newpage\sect{A.2}{The 41 segments}
+Entries follow type order.
+Data in \texttt{checks/segments.json}.
+\begin{center}
+\fontsize{8.8}{12.2}\selectfont
+\begin{tabular}{@{}lrll@{}}
+\toprule
+$Q$ & $w$ & $a$ & $b$\\
+\midrule
+P6 & 153889308 & 30,15,45 & 30,16,44\\
+P6 & 170950911 & 30,17,43 & 30,16,44\\
+P6 & 15220772 & 30,19,41 & 30,18,42\\
+X3 & 101789720 & 6,38,20,31 & 3,39,21,30\\
+C6 & 299988179 & 30,8,26,4,22,26,36,3,45,36 & 30,7,25,3,21,25,35,4,46,35\\
+P6 & 274935127 & 30,13,47 & 30,14,46\\
+P6 & 824805381 & 30,13,47 & 30,10,50\\
+P6 & 270194247 & 30,15,45 & 30,14,46\\
+X3 & 154177963 & 30,22,2,48 & 30,23,3,47\\
+P6 & 8660063 & 30,26,34 & 30,27,33\\
+X3 & 178364305 & 30,23,1,48 & 30,24,2,47\\
+X3 & 408821672 & 0,40,20,30 & 3,39,21,30\\
+X3 & 195532569 & 24,32,26,31 & 21,33,27,30\\
+S6 & 407790003 & 30,8,28,42,18,4,37 & 30,7,27,43,17,1,38\\
+X3 & 277617329 & 30,5,23,46 & 30,4,22,47\\
+C6 & 1226465015 & 0,40,20,0,40,20,30,40,20,30 & 9,37,19,1,37,19,32,41,15,32\\
+C6 & 118522004 & 21,19,33,3,17,33,34,10,42,34 & 24,18,32,0,14,32,35,6,44,35\\
+X3 & 299010934 & 3,21,39,29 & 6,22,38,30\\
+C6 & 715558332 & 30,8,24,8,24,24,36,4,44,36 & 30,9,25,5,21,25,37,1,45,37\\
+X3 & 274905449 & 30,23,5,46 & 30,24,6,45\\
+P6 & 2043663 & 30,28,32 & 30,27,33\\
+S6 & 1152076 & 30,11,27,41,19,5,37 & 30,10,26,42,18,2,38\\
+C6 & 304650096 & 21,21,33,5,17,33,33,11,41,35 & 24,20,32,4,16,32,34,8,42,36\\
+C6 & 316680499 & 30,6,28,4,26,28,33,10,44,33 & 30,10,24,10,24,24,36,5,43,36\\
+S6 & 12031527 & 30,7,17,1,27,43,38 & 30,12,18,0,24,42,39\\
+X3 & 276083494 & 30,7,27,43 & 30,6,26,44\\
+C6 & 152281159 & 30,27,25,5,27,7,34,44,8,34 & 30,28,22,2,28,8,35,45,5,35\\
+X3 & 71512995 & 30,26,8,43 & 30,25,7,44\\
+S6 & 538286104 & 18,2,18,10,34,42,34 & 27,3,17,5,31,43,36\\
+X3 & 31776725 & 30,5,25,45 & 30,4,24,46\\
+P6 & 250077617 & 30,10,50 & 30,10,50\\
+S6 & 516134183 & 6,0,19,17,38,41,31 & 18,2,18,10,34,42,34\\
+X3 & 52349727 & 30,8,26,43 & 30,5,25,45\\
+C6 & 355134441 & 30,25,25,3,3,25,33,8,46,33 & 30,22,26,0,4,26,35,3,47,35\\
+S6 & 12391953 & 27,7,31,41,19,9,35 & 30,6,30,42,18,6,36\\
+X3 & 64423385 & 30,4,20,48 & 30,5,23,46\\
+S6 & 239310909 & 30,30,15,35,21,1,42 & 30,28,16,38,22,0,41\\
+X3 & 58750520 & 30,25,1,47 & 30,22,2,48\\
+S6 & 121056627 & 30,30,26,0,8,34,43 & 30,30,27,3,9,33,42\\
+X3 & 151297932 & 30,24,4,46 & 30,26,8,43\\
+C6 & 95375085 & 30,26,16,8,26,18,38,43,1,38 & 30,29,19,9,29,19,36,41,7,36\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
+
